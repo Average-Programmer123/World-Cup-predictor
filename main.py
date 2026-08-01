@@ -14,7 +14,9 @@ df=pd.DataFrame(df)
 df=pd.get_dummies(df, columns=["team"], dtype=np.int8)
 Y = df["target"]
 X = df.drop(columns=["target"])
-# X_train, X_test, Y_train, Y_test = train_test_split(X, Y, test_size=0.01, random_state=42)
+
+#this is for training you can remove this after taining
+X_train, X_test, Y_train, Y_test = train_test_split(X, Y, test_size=0.01, random_state=42)
 
 model = RandomForestClassifier(n_estimators=200, random_state=42, max_depth=7,min_samples_leaf=4, n_jobs=-1)
 calibrated_model = CalibratedClassifierCV(
